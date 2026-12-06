@@ -1,0 +1,50 @@
+# LIBRARY SYSTEM ONTOLOGY
+# SPARQL QUERIES
+# ========================================
+
+# 01 - Books by Author
+PREFIX lib: <http://www.semanticweb.org/team/library#>
+
+SELECT ?book
+WHERE {
+    ?book lib:writtenBy lib:Author_Samira .
+}
+
+# Results: Book_DBDesign, Book_DataBasics
+
+# ========================================
+# 02 - Overdue Borrowings
+PREFIX lib: <http://www.semanticweb.org/team/library#>
+
+SELECT ?borrowing ?reader ?book ?due
+WHERE {
+    ?borrowing a lib:Borrowing ;
+        lib:borrowedBy ?reader ;
+        lib:refersToBook ?book ;
+        lib:dueDate ?due .
+
+    OPTIONAL {
+        ?borrowing lib:returnDate ?returned .
+    }
+
+    FILTER (STR(?due) < "2026-12-05" && !BOUND(?returned))
+}
+
+# Result: Bor_4, Reader_Salma, Book_DBDesign, 2026-11-15
+
+# ========================================
+# 03 - Borrowing Count
+PREFIX lib: <http://www.semanticweb.org/team/library#>
+
+SELECT ?reader (COUNT(DISTINCT ?b) AS ?borrowingCount)
+WHERE {
+    ?b a lib:Borrowing ;
+       lib:borrowedBy ?reader .
+}
+GROUP BY ?reader
+ORDER BY DESC(?borrowingCount)
+
+# Results: Mona = 2, Salma = 1, Omar = 1
+
+# Plugin: Snap SPARQL Query 6.0.0
+# Test status: Passed

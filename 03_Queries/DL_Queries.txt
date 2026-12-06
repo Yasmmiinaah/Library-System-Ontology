@@ -1,0 +1,28 @@
+﻿LIBRARY SYSTEM ONTOLOGY
+DL QUERIES
+========================================
+
+01 - Books by Author
+library:Book and library:writtenBy value library:Author_Samira
+Results: Book_DBDesign, Book_DataBasics
+
+02 - Frequent Borrower
+library:FrequentBorrower
+Result: Reader_Mona
+
+03 - Fined Borrowing
+library:FinedBorrowing
+Results: Bor_1, Bor_3
+
+04 - Transitive Property
+library:isEarlierVolumeOf value library:Book_Saga3
+Results: Book_Saga1, Book_Saga2
+
+05 - Symmetric Property
+library:similarTo value library:Book_DBDesign
+Result: Book_DataBasics
+
+========================================
+Reasoner: HermiT 1.4.3.456
+Query option: Instances
+Test status: Passed

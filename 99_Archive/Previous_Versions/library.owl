@@ -1,0 +1,593 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/compuway/ontologies/2026/11/untitled-ontology-14/"
+     xml:base="http://www.semanticweb.org/compuway/ontologies/2026/11/untitled-ontology-14/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:library="http://www.semanticweb.org/team/library#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/team/library"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#borrowedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#borrowedBy">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/library#makesBorrowing"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Reader"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#hasFine -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#hasFine">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Fine"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#isEarlierVolumeOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#isEarlierVolumeOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#issuedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#issuedBy">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Librarian"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#makesBorrowing -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#makesBorrowing">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Reader"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#refersToBook -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#refersToBook">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#similarTo -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#similarTo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#writes -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#writes">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/team/library#writtenBy"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Author"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#writtenBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/team/library#writtenBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/team/library#Author"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#bookTitle -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#bookTitle">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#borrowDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#borrowDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#dueDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#dueDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#fineAmount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#fineAmount">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Fine"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#hasEmail -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#hasEmail">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#hasISBN -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#hasISBN">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#hasName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#hasName">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Person"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#pageCount -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#pageCount">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#publicationYear -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#publicationYear">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#returnDate -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/team/library#returnDate">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Author -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Author">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Book">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/team/library#writtenBy"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/team/library#Author"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/library#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Borrowing -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Borrowing">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/team/library#refersToBook"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/library#Fine"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Fine -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Fine"/>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#FinedBorrowing -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#FinedBorrowing">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/library#Borrowing"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/library#hasFine"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/team/library#Fine"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#FrequentBorrower -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#FrequentBorrower">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/team/library#Reader"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/team/library#makesBorrowing"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Reader"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Librarian -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Librarian">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Person"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Novel -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Novel">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/library#Textbook"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Person"/>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Reader -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Reader">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Person"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/team/library#makesBorrowing"/>
+                <owl:allValuesFrom rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Staff -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Staff">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Reader"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/team/library#Student"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Student -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Student">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Reader"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Textbook -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/team/library#Textbook">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/team/library#Book"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Author_Rawda -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Author_Rawda">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Author"/>
+        <library:hasName>RawdaAli</library:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Author_Samira -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Author_Samira">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Author"/>
+        <library:hasName>SamiraHazem</library:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book_DBDesign -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Book_DBDesign">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Textbook"/>
+        <library:similarTo rdf:resource="http://www.semanticweb.org/team/library#Book_DataBasics"/>
+        <library:writtenBy rdf:resource="http://www.semanticweb.org/team/library#Author_Samira"/>
+        <library:bookTitle>Database Design</library:bookTitle>
+        <library:publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</library:publicationYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book_DataBasics -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Book_DataBasics">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Textbook"/>
+        <library:writtenBy rdf:resource="http://www.semanticweb.org/team/library#Author_Samira"/>
+        <library:bookTitle>Data Basics</library:bookTitle>
+        <library:hasISBN>9780306406157</library:hasISBN>
+        <library:pageCount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">420</library:pageCount>
+        <library:publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2018</library:publicationYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book_MysteryNile -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Book_MysteryNile">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Novel"/>
+        <library:writtenBy rdf:resource="http://www.semanticweb.org/team/library#Author_Rawda"/>
+        <library:bookTitle>Mystery of the Nile</library:bookTitle>
+        <library:publicationYear rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</library:publicationYear>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book_Saga1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Book_Saga1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Novel"/>
+        <library:isEarlierVolumeOf rdf:resource="http://www.semanticweb.org/team/library#Book_Saga2"/>
+        <library:writtenBy rdf:resource="http://www.semanticweb.org/team/library#Author_Rawda"/>
+        <library:bookTitle>Saga Volume 1</library:bookTitle>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book_Saga2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Book_Saga2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Novel"/>
+        <library:isEarlierVolumeOf rdf:resource="http://www.semanticweb.org/team/library#Book_Saga3"/>
+        <library:writtenBy rdf:resource="http://www.semanticweb.org/team/library#Author_Rawda"/>
+        <library:bookTitle>Saga Volume 2</library:bookTitle>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Book_Saga3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Book_Saga3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Novel"/>
+        <library:writtenBy rdf:resource="http://www.semanticweb.org/team/library#Author_Rawda"/>
+        <library:bookTitle>Saga Volume 3</library:bookTitle>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Bor_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Bor_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <library:borrowedBy rdf:resource="http://www.semanticweb.org/team/library#Reader_Mona"/>
+        <library:hasFine rdf:resource="http://www.semanticweb.org/team/library#Fine_1"/>
+        <library:issuedBy rdf:resource="http://www.semanticweb.org/team/library#Lib_Hassan"/>
+        <library:refersToBook rdf:resource="http://www.semanticweb.org/team/library#Book_DataBasics"/>
+        <library:borrowDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-01</library:borrowDate>
+        <library:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-09-15</library:dueDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Bor_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Bor_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <library:borrowedBy rdf:resource="http://www.semanticweb.org/team/library#Reader_Mona"/>
+        <library:issuedBy rdf:resource="http://www.semanticweb.org/team/library#Lib_Hassan"/>
+        <library:refersToBook rdf:resource="http://www.semanticweb.org/team/library#Book_MysteryNile"/>
+        <library:borrowDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-20</library:borrowDate>
+        <library:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-04</library:dueDate>
+        <library:returnDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-01</library:returnDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Bor_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Bor_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <library:borrowedBy rdf:resource="http://www.semanticweb.org/team/library#Reader_Omar"/>
+        <library:hasFine rdf:resource="http://www.semanticweb.org/team/library#Fine_2"/>
+        <library:issuedBy rdf:resource="http://www.semanticweb.org/team/library#Lib_Hassan"/>
+        <library:refersToBook rdf:resource="http://www.semanticweb.org/team/library#Book_Saga1"/>
+        <library:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-15</library:dueDate>
+        <library:returnDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-01</library:returnDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Bor_4 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Bor_4">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Borrowing"/>
+        <library:borrowedBy rdf:resource="http://www.semanticweb.org/team/library#Reader_Salma"/>
+        <library:issuedBy rdf:resource="http://www.semanticweb.org/team/library#Lib_Hassan"/>
+        <library:refersToBook rdf:resource="http://www.semanticweb.org/team/library#Book_DBDesign"/>
+        <library:borrowDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-01</library:borrowDate>
+        <library:dueDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-15</library:dueDate>
+        <library:returnDate rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-14</library:returnDate>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Fine_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Fine_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Fine"/>
+        <library:fineAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</library:fineAmount>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Fine_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Fine_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Fine"/>
+        <library:fineAmount rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</library:fineAmount>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Lib_Hassan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Lib_Hassan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Librarian"/>
+        <library:hasName>Hassan</library:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Reader_Mona -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Reader_Mona">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Student"/>
+        <library:hasEmail>mona@gmail.com</library:hasEmail>
+        <library:hasName>Mona</library:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Reader_Omar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Reader_Omar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Staff"/>
+        <library:hasName>Omar</library:hasName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/team/library#Reader_Salma -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/team/library#Reader_Salma">
+        <rdf:type rdf:resource="http://www.semanticweb.org/team/library#Student"/>
+        <library:hasName>Salma</library:hasName>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
