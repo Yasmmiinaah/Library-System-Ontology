@@ -456,11 +456,3 @@ Open the saved graph through Protégé OntoGraf to explore the ontology structur
 - سيف احمد ابراهيم
 
 ---
-
-
-
-**Knowledge Representation · Semantic Web · Ontology Engineering**
-
-<sub>Developed as part of the Knowledge Base Management course </sub>
-
-</div>
