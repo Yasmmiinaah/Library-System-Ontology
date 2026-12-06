@@ -457,14 +457,10 @@ Open the saved graph through Protégé OntoGraf to explore the ontology structur
 
 ---
 
-<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=150&color=0:090014,40:24104f,75:073b5c,100:00d9ff" width="100%" alt="Animated footer"/>
-
-### 💠 Library System Ontology
 
 **Knowledge Representation · Semantic Web · Ontology Engineering**
 
-<sub>Developed as part of the Knowledge Base Management course — DSC-404.</sub>
+<sub>Developed as part of the Knowledge Base Management course </sub>
 
 </div>
